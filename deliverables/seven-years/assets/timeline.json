@@ -1,0 +1,359 @@
+{
+ "duration": 967.834,
+ "beats": [
+  {
+   "id": "hook1",
+   "chapter": "Cold open",
+   "start": 0.6,
+   "end": 18.968
+  },
+  {
+   "id": "hook2",
+   "chapter": "Cold open",
+   "start": 19.518,
+   "end": 31.187
+  },
+  {
+   "id": "hook3",
+   "chapter": "Cold open",
+   "start": 31.737,
+   "end": 47.396
+  },
+  {
+   "id": "hook4",
+   "chapter": "Cold open",
+   "start": 47.946,
+   "end": 62.026
+  },
+  {
+   "id": "hook5",
+   "chapter": "Cold open",
+   "start": 62.576,
+   "end": 68.933
+  },
+  {
+   "id": "ohio1",
+   "chapter": "Chapter 1 \u2014 The Ohio Country",
+   "start": 71.083,
+   "end": 88.193
+  },
+  {
+   "id": "ohio2",
+   "chapter": "Chapter 1 \u2014 The Ohio Country",
+   "start": 88.743,
+   "end": 103.015
+  },
+  {
+   "id": "ohio3",
+   "chapter": "Chapter 1 \u2014 The Ohio Country",
+   "start": 103.565,
+   "end": 120.077
+  },
+  {
+   "id": "ohio4",
+   "chapter": "Chapter 1 \u2014 The Ohio Country",
+   "start": 120.627,
+   "end": 141.725
+  },
+  {
+   "id": "ohio5",
+   "chapter": "Chapter 1 \u2014 The Ohio Country",
+   "start": 142.275,
+   "end": 154.371
+  },
+  {
+   "id": "neces1",
+   "chapter": "Chapter 1 \u2014 The Ohio Country",
+   "start": 154.921,
+   "end": 168.383
+  },
+  {
+   "id": "neces2",
+   "chapter": "Chapter 1 \u2014 The Ohio Country",
+   "start": 168.933,
+   "end": 184.847
+  },
+  {
+   "id": "brad1",
+   "chapter": "Chapter 2 \u2014 The Column in the Forest",
+   "start": 186.997,
+   "end": 204.021
+  },
+  {
+   "id": "brad2",
+   "chapter": "Chapter 2 \u2014 The Column in the Forest",
+   "start": 204.571,
+   "end": 224.177
+  },
+  {
+   "id": "brad3",
+   "chapter": "Chapter 2 \u2014 The Column in the Forest",
+   "start": 224.727,
+   "end": 240.556
+  },
+  {
+   "id": "cta",
+   "chapter": "Chapter 2 \u2014 The Column in the Forest",
+   "start": 241.506,
+   "end": 255.01
+  },
+  {
+   "id": "brad4",
+   "chapter": "Chapter 2 \u2014 The Column in the Forest",
+   "start": 255.96,
+   "end": 266.776
+  },
+  {
+   "id": "acad1",
+   "chapter": "Chapter 2 \u2014 The Column in the Forest",
+   "start": 267.326,
+   "end": 292.094
+  },
+  {
+   "id": "dipl1",
+   "chapter": "Chapter 3 \u2014 The Alliance That Turned Europe",
+   "start": 294.244,
+   "end": 310.543
+  },
+  {
+   "id": "dipl2",
+   "chapter": "Chapter 3 \u2014 The Alliance That Turned Europe",
+   "start": 311.093,
+   "end": 333.663
+  },
+  {
+   "id": "sax1",
+   "chapter": "Chapter 3 \u2014 The Alliance That Turned Europe",
+   "start": 334.213,
+   "end": 346.224
+  },
+  {
+   "id": "sax2",
+   "chapter": "Chapter 3 \u2014 The Alliance That Turned Europe",
+   "start": 346.774,
+   "end": 367.083
+  },
+  {
+   "id": "ross1",
+   "chapter": "Chapter 4 \u2014 Frederick Against Everyone",
+   "start": 369.233,
+   "end": 384.039
+  },
+  {
+   "id": "ross2",
+   "chapter": "Chapter 4 \u2014 Frederick Against Everyone",
+   "start": 384.589,
+   "end": 398.306
+  },
+  {
+   "id": "ross3",
+   "chapter": "Chapter 4 \u2014 Frederick Against Everyone",
+   "start": 398.856,
+   "end": 410.696
+  },
+  {
+   "id": "leut1",
+   "chapter": "Chapter 4 \u2014 Frederick Against Everyone",
+   "start": 411.246,
+   "end": 429.507
+  },
+  {
+   "id": "leut2",
+   "chapter": "Chapter 4 \u2014 Frederick Against Everyone",
+   "start": 430.057,
+   "end": 443.241
+  },
+  {
+   "id": "leut3",
+   "chapter": "Chapter 4 \u2014 Frederick Against Everyone",
+   "start": 443.791,
+   "end": 455.887
+  },
+  {
+   "id": "beng1",
+   "chapter": "Chapter 5 \u2014 The Bargain in Bengal",
+   "start": 458.037,
+   "end": 477.621
+  },
+  {
+   "id": "beng2",
+   "chapter": "Chapter 5 \u2014 The Bargain in Bengal",
+   "start": 478.171,
+   "end": 498.779
+  },
+  {
+   "id": "plas1",
+   "chapter": "Chapter 5 \u2014 The Bargain in Bengal",
+   "start": 499.329,
+   "end": 516.289
+  },
+  {
+   "id": "plas2",
+   "chapter": "Chapter 5 \u2014 The Bargain in Bengal",
+   "start": 516.839,
+   "end": 533.543
+  },
+  {
+   "id": "plas3",
+   "chapter": "Chapter 5 \u2014 The Bargain in Bengal",
+   "start": 534.093,
+   "end": 547.832
+  },
+  {
+   "id": "plas4",
+   "chapter": "Chapter 5 \u2014 The Bargain in Bengal",
+   "start": 548.382,
+   "end": 562.995
+  },
+  {
+   "id": "pitt1",
+   "chapter": "Chapter 6 \u2014 The Year of Victories",
+   "start": 565.145,
+   "end": 582.212
+  },
+  {
+   "id": "queb1",
+   "chapter": "Chapter 6 \u2014 The Year of Victories",
+   "start": 582.762,
+   "end": 597.717
+  },
+  {
+   "id": "queb2",
+   "chapter": "Chapter 6 \u2014 The Year of Victories",
+   "start": 598.267,
+   "end": 617.019
+  },
+  {
+   "id": "queb3",
+   "chapter": "Chapter 6 \u2014 The Year of Victories",
+   "start": 617.569,
+   "end": 631.99
+  },
+  {
+   "id": "queb4",
+   "chapter": "Chapter 6 \u2014 The Year of Victories",
+   "start": 632.54,
+   "end": 647.068
+  },
+  {
+   "id": "sea1",
+   "chapter": "Chapter 6 \u2014 The Year of Victories",
+   "start": 647.618,
+   "end": 665.367
+  },
+  {
+   "id": "quib1",
+   "chapter": "Chapter 6 \u2014 The Year of Victories",
+   "start": 665.917,
+   "end": 681.832
+  },
+  {
+   "id": "quib2",
+   "chapter": "Chapter 6 \u2014 The Year of Victories",
+   "start": 682.382,
+   "end": 699.299
+  },
+  {
+   "id": "kun1",
+   "chapter": "Chapter 7 \u2014 Prussia on the Edge",
+   "start": 701.449,
+   "end": 719.967
+  },
+  {
+   "id": "kun2",
+   "chapter": "Chapter 7 \u2014 Prussia on the Edge",
+   "start": 720.517,
+   "end": 734.511
+  },
+  {
+   "id": "kun3",
+   "chapter": "Chapter 7 \u2014 Prussia on the Edge",
+   "start": 735.061,
+   "end": 747.648
+  },
+  {
+   "id": "berl1",
+   "chapter": "Chapter 7 \u2014 Prussia on the Edge",
+   "start": 748.198,
+   "end": 761.318
+  },
+  {
+   "id": "mir1",
+   "chapter": "Chapter 7 \u2014 Prussia on the Edge",
+   "start": 761.868,
+   "end": 776.225
+  },
+  {
+   "id": "mir2",
+   "chapter": "Chapter 7 \u2014 Prussia on the Edge",
+   "start": 776.775,
+   "end": 787.442
+  },
+  {
+   "id": "spa1",
+   "chapter": "Chapter 8 \u2014 Spain Joins Too Late",
+   "start": 789.592,
+   "end": 800.792
+  },
+  {
+   "id": "spa2",
+   "chapter": "Chapter 8 \u2014 Spain Joins Too Late",
+   "start": 801.342,
+   "end": 819.262
+  },
+  {
+   "id": "paris1",
+   "chapter": "Chapter 9 \u2014 The Price of the Map",
+   "start": 821.412,
+   "end": 839.396
+  },
+  {
+   "id": "paris2",
+   "chapter": "Chapter 9 \u2014 The Price of the Map",
+   "start": 839.946,
+   "end": 861.898
+  },
+  {
+   "id": "paris3",
+   "chapter": "Chapter 9 \u2014 The Price of the Map",
+   "start": 862.448,
+   "end": 873.883
+  },
+  {
+   "id": "debt1",
+   "chapter": "Chapter 9 \u2014 The Price of the Map",
+   "start": 874.433,
+   "end": 885.313
+  },
+  {
+   "id": "debt2",
+   "chapter": "Chapter 9 \u2014 The Price of the Map",
+   "start": 885.863,
+   "end": 903.143
+  },
+  {
+   "id": "debt3",
+   "chapter": "Chapter 9 \u2014 The Price of the Map",
+   "start": 903.693,
+   "end": 919.223
+  },
+  {
+   "id": "fra1",
+   "chapter": "Chapter 9 \u2014 The Price of the Map",
+   "start": 919.773,
+   "end": 933.128
+  },
+  {
+   "id": "end1",
+   "chapter": "Ending",
+   "start": 935.278,
+   "end": 952.259
+  },
+  {
+   "id": "end2",
+   "chapter": "Ending",
+   "start": 952.809,
+   "end": 963.284
+  }
+ ]
+}

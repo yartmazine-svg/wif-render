@@ -1,0 +1,36 @@
+name: render
+run-name: render ${{ inputs.film }}
+on:
+  workflow_dispatch:
+    inputs:
+      film: { description: 'film folder', required: true }
+      chunks: { description: 'number of 1-minute chunks', required: true }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.m.outputs.list }}
+    steps:
+      - id: m
+        run: echo "list=$(python3 -c "import json;print(json.dumps(list(range(${{ inputs.chunks }}))))")" >> $GITHUB_OUTPUT
+  chunk:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        chunk: ${{ fromJson(needs.plan.outputs.list) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: FILM=${{ inputs.film }} CHUNK=${{ matrix.chunk }} CONC=$(nproc) node --import tsx render.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.film }}-c${{ matrix.chunk }}
+          path: out/*.mp4
+          retention-days: 1
