@@ -1,0 +1,347 @@
+{
+ "duration": 1056.377,
+ "beats": [
+  {
+   "id": "hook1",
+   "chapter": "Cold open",
+   "start": 0.6,
+   "end": 21.229
+  },
+  {
+   "id": "hook2",
+   "chapter": "Cold open",
+   "start": 21.779,
+   "end": 33.15
+  },
+  {
+   "id": "hook3",
+   "chapter": "Cold open",
+   "start": 33.7,
+   "end": 50.788
+  },
+  {
+   "id": "hook4",
+   "chapter": "Cold open",
+   "start": 51.338,
+   "end": 72.351
+  },
+  {
+   "id": "hook5",
+   "chapter": "Cold open",
+   "start": 72.901,
+   "end": 87.835
+  },
+  {
+   "id": "land1",
+   "chapter": "Chapter 1 \u2014 Landfall",
+   "start": 89.985,
+   "end": 109.569
+  },
+  {
+   "id": "land2",
+   "chapter": "Chapter 1 \u2014 Landfall",
+   "start": 110.119,
+   "end": 128.38
+  },
+  {
+   "id": "land3",
+   "chapter": "Chapter 1 \u2014 Landfall",
+   "start": 128.93,
+   "end": 146.253
+  },
+  {
+   "id": "line1",
+   "chapter": "Chapter 2 \u2014 The Line",
+   "start": 148.403,
+   "end": 169.053
+  },
+  {
+   "id": "line2",
+   "chapter": "Chapter 2 \u2014 The Line",
+   "start": 169.603,
+   "end": 189.081
+  },
+  {
+   "id": "mex1",
+   "chapter": "Chapter 3 \u2014 The City on the Lake",
+   "start": 191.231,
+   "end": 210.303
+  },
+  {
+   "id": "mex2",
+   "chapter": "Chapter 3 \u2014 The City on the Lake",
+   "start": 210.853,
+   "end": 227.578
+  },
+  {
+   "id": "mex3",
+   "chapter": "Chapter 3 \u2014 The City on the Lake",
+   "start": 228.128,
+   "end": 246.859
+  },
+  {
+   "id": "cta",
+   "chapter": "Chapter 3 \u2014 The City on the Lake",
+   "start": 247.809,
+   "end": 261.633
+  },
+  {
+   "id": "mex4",
+   "chapter": "Chapter 3 \u2014 The City on the Lake",
+   "start": 262.583,
+   "end": 279.927
+  },
+  {
+   "id": "mex5",
+   "chapter": "Chapter 3 \u2014 The City on the Lake",
+   "start": 280.477,
+   "end": 300.957
+  },
+  {
+   "id": "mex6",
+   "chapter": "Chapter 3 \u2014 The City on the Lake",
+   "start": 301.507,
+   "end": 318.403
+  },
+  {
+   "id": "peru1",
+   "chapter": "Chapter 4 \u2014 The Trap at Cajamarca",
+   "start": 320.553,
+   "end": 339.603
+  },
+  {
+   "id": "peru2",
+   "chapter": "Chapter 4 \u2014 The Trap at Cajamarca",
+   "start": 340.153,
+   "end": 359.439
+  },
+  {
+   "id": "peru3",
+   "chapter": "Chapter 4 \u2014 The Trap at Cajamarca",
+   "start": 359.989,
+   "end": 373.194
+  },
+  {
+   "id": "peru4",
+   "chapter": "Chapter 4 \u2014 The Trap at Cajamarca",
+   "start": 373.744,
+   "end": 392.517
+  },
+  {
+   "id": "silv1",
+   "chapter": "Chapter 5 \u2014 The Silver Mountain",
+   "start": 394.667,
+   "end": 414.145
+  },
+  {
+   "id": "silv2",
+   "chapter": "Chapter 5 \u2014 The Silver Mountain",
+   "start": 414.695,
+   "end": 431.441
+  },
+  {
+   "id": "silv3",
+   "chapter": "Chapter 5 \u2014 The Silver Mountain",
+   "start": 431.991,
+   "end": 449.57
+  },
+  {
+   "id": "sug1",
+   "chapter": "Chapter 6 \u2014 Sugar and Chains",
+   "start": 451.72,
+   "end": 465.971
+  },
+  {
+   "id": "sug2",
+   "chapter": "Chapter 6 \u2014 Sugar and Chains",
+   "start": 466.521,
+   "end": 487.065
+  },
+  {
+   "id": "sug3",
+   "chapter": "Chapter 6 \u2014 Sugar and Chains",
+   "start": 487.615,
+   "end": 509.311
+  },
+  {
+   "id": "late1",
+   "chapter": "Chapter 7 \u2014 The Latecomers",
+   "start": 511.461,
+   "end": 525.775
+  },
+  {
+   "id": "late2",
+   "chapter": "Chapter 7 \u2014 The Latecomers",
+   "start": 526.325,
+   "end": 546.144
+  },
+  {
+   "id": "late3",
+   "chapter": "Chapter 7 \u2014 The Latecomers",
+   "start": 546.694,
+   "end": 567.409
+  },
+  {
+   "id": "late4",
+   "chapter": "Chapter 7 \u2014 The Latecomers",
+   "start": 567.959,
+   "end": 588.417
+  },
+  {
+   "id": "late5",
+   "chapter": "Chapter 7 \u2014 The Latecomers",
+   "start": 588.967,
+   "end": 604.071
+  },
+  {
+   "id": "late6",
+   "chapter": "Chapter 7 \u2014 The Latecomers",
+   "start": 604.621,
+   "end": 619.747
+  },
+  {
+   "id": "car1",
+   "chapter": "Chapter 8 \u2014 The Caribbean Chessboard",
+   "start": 621.897,
+   "end": 638.025
+  },
+  {
+   "id": "car2",
+   "chapter": "Chapter 8 \u2014 The Caribbean Chessboard",
+   "start": 638.575,
+   "end": 655.897
+  },
+  {
+   "id": "car3",
+   "chapter": "Chapter 8 \u2014 The Caribbean Chessboard",
+   "start": 656.447,
+   "end": 672.49
+  },
+  {
+   "id": "res1",
+   "chapter": "Chapter 9 \u2014 The Pushback",
+   "start": 674.64,
+   "end": 692.965
+  },
+  {
+   "id": "res2",
+   "chapter": "Chapter 9 \u2014 The Pushback",
+   "start": 693.515,
+   "end": 708.129
+  },
+  {
+   "id": "res3",
+   "chapter": "Chapter 9 \u2014 The Pushback",
+   "start": 708.679,
+   "end": 724.359
+  },
+  {
+   "id": "peak1",
+   "chapter": "Chapter 10 \u2014 The Crowded Map",
+   "start": 726.509,
+   "end": 742.423
+  },
+  {
+   "id": "peak2",
+   "chapter": "Chapter 10 \u2014 The Crowded Map",
+   "start": 742.973,
+   "end": 757.757
+  },
+  {
+   "id": "peak3",
+   "chapter": "Chapter 10 \u2014 The Crowded Map",
+   "start": 758.307,
+   "end": 780.899
+  },
+  {
+   "id": "us1",
+   "chapter": "Chapter 11 \u2014 The Break",
+   "start": 783.049,
+   "end": 799.263
+  },
+  {
+   "id": "hai1",
+   "chapter": "Chapter 11 \u2014 The Break",
+   "start": 799.813,
+   "end": 818.415
+  },
+  {
+   "id": "hai2",
+   "chapter": "Chapter 11 \u2014 The Break",
+   "start": 818.965,
+   "end": 837.141
+  },
+  {
+   "id": "hai3",
+   "chapter": "Chapter 11 \u2014 The Break",
+   "start": 837.691,
+   "end": 854.481
+  },
+  {
+   "id": "hai4",
+   "chapter": "Chapter 11 \u2014 The Break",
+   "start": 855.031,
+   "end": 870.647
+  },
+  {
+   "id": "sa1",
+   "chapter": "Chapter 11 \u2014 The Break",
+   "start": 871.197,
+   "end": 890.247
+  },
+  {
+   "id": "sa2",
+   "chapter": "Chapter 11 \u2014 The Break",
+   "start": 890.797,
+   "end": 911.597
+  },
+  {
+   "id": "sa3",
+   "chapter": "Chapter 11 \u2014 The Break",
+   "start": 912.147,
+   "end": 928.275
+  },
+  {
+   "id": "sa4",
+   "chapter": "Chapter 11 \u2014 The Break",
+   "start": 928.825,
+   "end": 950.372
+  },
+  {
+   "id": "sa5",
+   "chapter": "Chapter 11 \u2014 The Break",
+   "start": 950.922,
+   "end": 961.589
+  },
+  {
+   "id": "bra1",
+   "chapter": "Chapter 11 \u2014 The Break",
+   "start": 962.139,
+   "end": 980.805
+  },
+  {
+   "id": "bra2",
+   "chapter": "Chapter 11 \u2014 The Break",
+   "start": 981.355,
+   "end": 998.87
+  },
+  {
+   "id": "end1",
+   "chapter": "Ending",
+   "start": 1001.02,
+   "end": 1022.993
+  },
+  {
+   "id": "end2",
+   "chapter": "Ending",
+   "start": 1023.543,
+   "end": 1040.546
+  },
+  {
+   "id": "end3",
+   "chapter": "Ending",
+   "start": 1041.096,
+   "end": 1051.827
+  }
+ ]
+}

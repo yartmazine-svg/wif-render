@@ -1,0 +1,8 @@
+/** Stand-alone entry for film "europe-america" (bundled by scripts/history-map/film2.ts, publicDir deliverables/europe-america/assets). */
+import React from 'react';
+import { Composition, registerRoot } from 'remotion';
+import { FPS, MapFilm, durationFrames } from '../../MapFilm';
+import { plan } from './plan';
+
+const Film: React.FC<{ withAudio: boolean; noIll?: boolean }> = ({ withAudio, noIll }) => <MapFilm plan={plan} withAudio={withAudio} noIll={noIll} />;
+registerRoot(() => <Composition id="Film" component={Film} durationInFrames={durationFrames(plan.timeline)} fps={FPS} width={1920} height={1080} defaultProps={{ withAudio: true }} />);

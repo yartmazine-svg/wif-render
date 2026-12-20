@@ -25,6 +25,8 @@ export interface BoardDef {
   cam: BoardCam[]; units: Soldier[]; colors?: { a: string; b: string };
   fires?: [number, number][]; tags?: { text: string; unit: number; a: number; b: number }[];
   date?: string; title?: string; result?: { text: string; a: number; color?: string }; source?: string;
+  /** opt-in: camera frames all soldiers by itself (ignores cam zoom/centre), tags never overlap, result banner at the top */
+  auto?: boolean;
 }
 
 /** Build a block of soldiers (ranks x files) that moves from one point to another. */
@@ -44,10 +46,14 @@ export function block(o: { pose: string; side: 'a' | 'b'; n: number; from: [numb
 }
 
 function figPos(f: Soldier, t: number) {
-  const P = f.path; let j = 0; while (j < P.length - 1 && t > P[j + 1]![0]) j++;
-  if (j >= P.length - 1) { const l = P[P.length - 1]!; return { x: l[1], y: l[2], moving: false }; }
-  const a = P[j]!, b = P[j + 1]!; const k = clamp01((t - a[0]) / (b[0] - a[0]));
-  return { x: a[1] + (b[1] - a[1]) * k, y: a[2] + (b[2] - a[2]) * k, moving: k > 0 && k < 1 && (a[1] !== b[1] || a[2] !== b[2]) };
+  // eased segments (soldiers accelerate and brake instead of starting/stopping dead); dist = board px walked so far,
+  // speed = board px/s now (both drive the walk cycle so feet do not slide)
+  const P = f.path; let dist = 0, j = 0;
+  while (j < P.length - 1 && t > P[j + 1]![0]) { dist += Math.hypot(P[j + 1]![1] - P[j]![1], P[j + 1]![2] - P[j]![2]); j++; }
+  if (j >= P.length - 1) { const l = P[P.length - 1]!; return { x: l[1], y: l[2], moving: false, dist, speed: 0 }; }
+  const a = P[j]!, b = P[j + 1]!; const dur = Math.max(0.01, b[0] - a[0]); const u = clamp01((t - a[0]) / dur); const k = sm(u);
+  const len = Math.hypot(b[1] - a[1], b[2] - a[2]); const speed = (len / dur) * 6 * u * (1 - u);
+  return { x: a[1] + (b[1] - a[1]) * k, y: a[2] + (b[2] - a[2]) * k, moving: speed > 4, dist: dist + len * k, speed };
 }
 
 /** Top-down ship piece (pose name 'ship_*'): no legs, rocks on the swell, wake, sinks (fades + tilts) at `fall`. */
@@ -70,12 +76,14 @@ const Figure: React.FC<{ f: Soldier; idx: number; t: number; sx: number; sy: num
   if (f.pose.startsWith('ship_')) return <ShipPiece f={f} idx={idx} t={t} sx={sx} sy={sy} s={s} meta={meta} col={col} />;
   const m = meta[f.pose]; if (!m) return null; const p = figPos(f, t);
   const Hpx = (f.h ?? 88) * s; const legLen = Hpx * 0.26; const k = (Hpx - legLen) / m.hipY;
-  const ph = t * 9 + idx * 1.7; const stride = p.moving ? Math.sin(ph) * 0.55 : 0; const bob = p.moving ? -Math.abs(Math.cos(ph)) * Hpx * 0.03 : Math.sin(t * 2 + idx) * Hpx * 0.008;
+  const go = clamp01(p.speed / 40); // 0 standing .. 1 full walk, blended so legs never snap
+  const ph = (p.dist * s) / Math.max(1, legLen * 0.55) + idx * 1.7; // one leg swing per ~stride length walked: no foot sliding
+  const stride = Math.sin(ph) * 0.5 * go; const bob = -Math.abs(Math.cos(ph)) * Hpx * 0.03 * go + Math.sin(t * 2 + idx) * Hpx * 0.008 * (1 - go);
   const fk = f.fall !== undefined ? Easing.in(Easing.quad)(ramp(t, f.fall, 0.35)) : 0; const fo = f.fall !== undefined ? 1 - ramp(t, f.fall + 1.4, 0.6) : 1;
   if (fo <= 0) return null;
   const flip = f.flip ? -1 : 1; const legW = Math.max(2, Hpx * 0.05); const hipY = -legLen + bob;
-  const legs = [0, 1].map((i) => { const a = (i === 0 ? stride : -stride) + (p.moving ? 0 : (i === 0 ? 0.08 : -0.08)); const hx = (i === 0 ? -1 : 1) * m.hemW * k * 0.18;
-    return { hx, fx: hx + Math.sin(a) * legLen, fy: hipY + Math.cos(a) * legLen - (p.moving ? Math.max(0, Math.sin(i ? ph : ph + Math.PI)) * legLen * 0.12 : 0) }; });
+  const legs = [0, 1].map((i) => { const a = (i === 0 ? stride : -stride) + (1 - go) * (i === 0 ? 0.08 : -0.08); const hx = (i === 0 ? -1 : 1) * m.hemW * k * 0.18;
+    return { hx, fx: hx + Math.sin(a) * legLen, fy: hipY + Math.cos(a) * legLen - Math.max(0, Math.sin(i ? ph : ph + Math.PI)) * legLen * 0.12 * go }; });
   let flash = 0; for (const ft of f.fire ?? []) if (t >= ft) flash = Math.max(flash, 1 - ramp(t, ft, 0.12));
   return <div style={{ position: 'absolute', left: sx, top: sy, opacity: fo, transform: `rotate(${fk * 84 * (f.flip ? -1 : 1)}deg)`, transformOrigin: '0 0' }}>
     <svg width={4} height={4} style={{ position: 'absolute', overflow: 'visible' }}>
@@ -84,7 +92,7 @@ const Figure: React.FC<{ f: Soldier; idx: number; t: number; sx: number; sy: num
       {legs.map((l, i) => <g key={i}><line x1={l.hx} y1={hipY - legLen * 0.2} x2={l.fx} y2={l.fy} stroke="#1D1813" strokeWidth={legW} strokeLinecap="round" />
         <ellipse cx={l.fx + flip * legW * 0.7} cy={l.fy} rx={legW * 1.3} ry={legW * 0.75} fill="#1D1813" /></g>)}
     </svg>
-    <Img src={staticFile(`img/cut_${f.pose}.png`)} style={{ position: 'absolute', left: -m.hipX * k, top: hipY - m.hipY * k, width: m.w * k, height: m.h * k, transformOrigin: `${m.hipX * k}px ${m.hipY * k}px`, transform: `scaleX(${flip}) rotate(${p.moving ? Math.sin(ph) * 2 : Math.sin(t * 1.3 + idx) * 1.2}deg)`, filter: 'drop-shadow(0 0 1.5px rgba(255,255,255,0.9)) drop-shadow(0 3px 3px rgba(0,0,0,0.5))' }} />
+    <Img src={staticFile(`img/cut_${f.pose}.png`)} style={{ position: 'absolute', left: -m.hipX * k, top: hipY - m.hipY * k, width: m.w * k, height: m.h * k, transformOrigin: `${m.hipX * k}px ${m.hipY * k}px`, transform: `scaleX(${flip}) rotate(${Math.sin(ph) * 2 * go + Math.sin(t * 1.3 + idx) * 1.2 * (1 - go)}deg)`, filter: 'drop-shadow(0 0 1.5px rgba(255,255,255,0.9)) drop-shadow(0 3px 3px rgba(0,0,0,0.5))' }} />
     {flash > 0 ? <div style={{ position: 'absolute', left: flip * Hpx * 0.45 - Hpx * 0.15, top: -Hpx * 0.62, width: Hpx * 0.3, height: Hpx * 0.3, borderRadius: '50%', background: 'radial-gradient(circle, #fff7c2 0%, #ffb53a 45%, rgba(255,120,30,0) 72%)', opacity: flash }} /> : null}
   </div>;
 };
@@ -100,14 +108,27 @@ function tear(t: number, a: number, b: number) {
   return { clip: full ? undefined : `polygon(${(pout > 0 ? [...eout.map(([x, y]) => `${x}px ${y}px`), `${W + 10}px ${H + 10}px`, `${W + 10}px -10px`] : poly).join(',')})`, line: full ? null : line };
 }
 
-export function battleBoard(x: Ctx, d: BoardDef) {
-  const t = x.t; if (t < d.a || t > d.b) return;
+export function battleBoard(x: Ctx, d0: BoardDef) {
+  const t = x.t; if (t < d0.a || t > d0.b) return;
+  // auto mode: keep every piece fully inside the painted board (pieces placed at the edge were cut by the frame)
+  const d: BoardDef = !d0.auto ? d0 : { ...d0, units: d0.units.map((u) => { const hh = u.h ?? 88; const sh = u.pose.startsWith('ship_');
+    return { ...u, path: u.path.map(([pt, px, py]) => [pt, Math.min(d0.bw - (sh ? hh * 0.6 : 50), Math.max(sh ? hh * 0.6 : 50, px)), Math.min(d0.bh - 30, Math.max(hh + 70, py))] as [number, number, number]) }; }) };
   const col = d.colors ?? { a: '#e8392e', b: '#3d7bff' };
   // camera (board px), clamped so the board always covers the frame
   const K = d.cam; let j = 0; while (j < K.length - 2 && t > K[j + 1]![0]) j++;
   const ca = K[j]!, cb = K[Math.min(j + 1, K.length - 1)]!; const kk = sm(clamp01((t - ca[0]) / Math.max(0.01, cb[0] - ca[0])));
-  const z = ca[3] * Math.pow(cb[3] / ca[3], kk); const hx = W / 2 / z, hy = H / 2 / z;
-  const cx = Math.min(d.bw - hx, Math.max(hx, ca[1] + (cb[1] - ca[1]) * kk + Math.sin(t * 0.5) * 6)), cy = Math.min(d.bh - hy, Math.max(hy, ca[2] + (cb[2] - ca[2]) * kk + Math.cos(t * 0.4) * 4));
+  let z = ca[3] * Math.pow(cb[3] / ca[3], kk); let tx = ca[1] + (cb[1] - ca[1]) * kk, ty = ca[2] + (cb[2] - ca[2]) * kk;
+  if (d.auto) { // fit every soldier (union over a 4 s window, so the frame glides instead of jumping)
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const u of d.units) for (let q = -4; q <= 4; q++) { const p = figPos(u, Math.max(d.a, Math.min(d.b, t + q * 0.5))); const hh = u.h ?? 88;
+      x0 = Math.min(x0, p.x - 50); x1 = Math.max(x1, p.x + 50); y0 = Math.min(y0, p.y - hh - 90); y1 = Math.max(y1, p.y + 30); }
+    const zMin = H / d.bh; // whole board height fits; any side gap is filled by a blurred copy of the board
+    z = Math.max(zMin, Math.min(1.55, (W - 260) / Math.max(1, x1 - x0), (H - 330) / Math.max(1, y1 - y0))) * (1 + 0.03 * sm(clamp01((t - d.a) / Math.max(1, d.b - d.a))));
+    tx = (x0 + x1) / 2; ty = (y0 + y1) / 2 - 20 / z;
+  }
+  const hx = W / 2 / z, hy = H / 2 / z;
+  const cl = (v: number, lo: number, hi: number) => (lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, v)));
+  const cx = cl(tx + Math.sin(t * 0.5) * 6, hx, d.bw - hx), cy = cl(ty + Math.cos(t * 0.4) * 4, hy, d.bh - hy);
   const P = (bx: number, by: number) => [W / 2 + (bx - cx) * z, H / 2 + (by - cy) * z] as const;
   const vol = d.units.flatMap((u) => u.fire ?? []);
   const shake = Math.max(0, ...vol.map((v) => (t > v && t < v + 0.3 ? (1 - (t - v) / 0.3) * 5 : 0)));
@@ -118,14 +139,21 @@ export function battleBoard(x: Ctx, d: BoardDef) {
   d.units.forEach((u, ui) => (u.fire ?? []).forEach((ft, k) => {
     const age = t - ft; if (age < 0 || age > 2.6) return; const p = figPos(u, ft);
     for (let q = 0; q < 3; q++) { const a = age - q * 0.08; if (a < 0) continue;
-      const [sx, sy] = P(p.x + (u.flip ? -1 : 1) * (24 + a * 16 + q * 10), p.y - 26 - a * 10 - q * 6); const r = (8 + a * 15 + q * 3) * z;
-      puffs.push(<circle key={`${ui}-${k}-${q}`} cx={sx} cy={sy - 24 * z} r={r} fill="#eef0ea" stroke="#9aa39a" strokeWidth={Math.max(1, r * 0.06)} opacity={(1 - a / 2.6) * 0.8} />); }
+      const [sx, sy] = P(p.x + (u.flip ? -1 : 1) * (24 + a * 16 + q * 10), p.y - 26 - a * 10 - q * 6); const pk = d.auto ? 0.6 : 1; const r = (8 + a * 15 + q * 3) * z * pk; // auto: smaller, thinner smoke so it never hides the soldiers
+      puffs.push(<circle key={`${ui}-${k}-${q}`} cx={sx} cy={sy - 24 * z} r={r} fill="#eef0ea" stroke="#9aa39a" strokeWidth={Math.max(1, r * 0.06)} opacity={(1 - a / 2.6) * (d.auto ? 0.5 : 0.8)} />); }
   }));
   (d.fires ?? []).forEach(([fx, fy], q) => { for (let i = 0; i < 8; i++) { const a = (t * 0.4 + i / 8 + q * 0.13) % 1; const [sx, sy] = P(fx + Math.sin(a * 5 + i) * 8 + a * 50, fy - 6 - a * 150);
     puffs.push(<circle key={`f${q}-${i}`} cx={sx} cy={sy} r={(6 + a * 22) * z} fill="#c9ccc6" opacity={(1 - a) * 0.4} style={{ filter: 'blur(2px)' }} />); } });
   const tr = tear(t, d.a, d.b);
-  const tagEls = (d.tags ?? []).map((tg, i) => { const o = win(t, tg.a, tg.b, 0.35); if (o <= 0) return null; const u = d.units[tg.unit]; if (!u) return null; const p = figPos(u, t); const [sx, sy] = P(p.x, p.y);
-    return <div key={'tg' + i} style={{ position: 'absolute', left: sx, top: sy - (u.h ?? 88) * z - 66, transform: `translate(-50%,0) scale(${0.85 + 0.15 * o})`, opacity: o, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+  // tag boxes: in auto mode they stay on screen and are pushed apart so no two overlap
+  const tagPos = (d.tags ?? []).map((tg) => { const u = d.units[tg.unit]; if (!u) return null; const p = figPos(u, t); const [sx, sy] = P(p.x, p.y); return { x: sx, y: sy - (u.h ?? 88) * z - 66, w: tg.text.length * 17 + 40 }; });
+  if (d.auto) {
+    const on = tagPos.map((q, i) => (q && win(t, d.tags![i]!.a, d.tags![i]!.b, 0.35) > 0 ? i : -1)).filter((i) => i >= 0);
+    on.forEach((i, k) => { const q = tagPos[i]!; q.x = Math.min(W - 40 - q.w / 2, Math.max(40 + q.w / 2, q.x)); q.y = Math.max(170, Math.min(H - 220, q.y));
+      for (let r = 0; r < 6; r++) for (const j of on.slice(0, k)) { const o2 = tagPos[j]!; if (Math.abs(q.x - o2.x) < (q.w + o2.w) / 2 + 12 && Math.abs(q.y - o2.y) < 52) q.y = o2.y - 56 >= 170 ? o2.y - 56 : o2.y + 56; } });
+  }
+  const tagEls = (d.tags ?? []).map((tg, i) => { const o = win(t, tg.a, tg.b, 0.35); if (o <= 0) return null; const u = d.units[tg.unit]; const q = tagPos[i]; if (!u || !q) return null;
+    return <div key={'tg' + i} style={{ position: 'absolute', left: q.x, top: q.y, transform: `translate(-50%,0) scale(${0.85 + 0.15 * o})`, opacity: o, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
       <div style={{ background: '#fbfaf6', color: INK, fontFamily: FONT, fontWeight: 900, fontSize: 24, padding: '5px 14px', borderRadius: 4, boxShadow: '0 6px 16px rgba(0,0,0,0.45)', whiteSpace: 'nowrap' }}>{tg.text}</div>
       <div style={{ width: 3, height: 22, background: '#fbfaf6' }} /></div>; });
   const ttl = d.title ? win(t, d.a + 0.5, d.a + 3.6, 0.4) : 0;
@@ -133,7 +161,8 @@ export function battleBoard(x: Ctx, d: BoardDef) {
   x.html.push(<div key={'bb-' + d.key} style={{ position: 'absolute', inset: 0, zIndex: 15 }}>
     <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', clipPath: tr.clip, background: '#1a2414' }}>
       <div style={{ position: 'absolute', inset: 0, transform: `translate(${shx}px,${shy}px)` }}>
-        <Img src={staticFile(d.img)} style={{ position: 'absolute', left: ox, top: oy, width: d.bw * z, height: d.bh * z }} />
+        {d.auto && d.bw * z < W + 2 ? <Img src={staticFile(d.img)} style={{ position: 'absolute', inset: -40, width: W + 80, height: H + 80, objectFit: 'cover', filter: 'blur(18px) brightness(0.55)' }} /> : null}
+        <Img src={staticFile(d.img)} style={{ position: 'absolute', left: ox, top: oy, width: d.bw * z, height: d.bh * z, ...(d.auto && d.bw * z < W + 2 ? { boxShadow: '0 0 60px 20px rgba(0,0,0,0.6)' } : {}) }} />
         {figs.map(({ u, i }) => { const p = figPos(u, t); const [sx, sy] = P(p.x, p.y); return <Figure key={i} f={u} idx={i} t={t} sx={sx} sy={sy} s={z} meta={d.poses} col={u.side === 'a' ? col.a : col.b} />; })}
         <svg width={W} height={H} style={{ position: 'absolute', inset: 0 }}>{puffs}</svg>
       </div>
@@ -143,7 +172,7 @@ export function battleBoard(x: Ctx, d: BoardDef) {
         <div style={{ background: 'rgba(5,8,12,0.9)', border: `2px solid ${GOLD}`, borderRadius: 10, padding: '6px 30px 8px', textAlign: 'center' }}>
           <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 18, letterSpacing: 6, color: GOLD }}>BATTLE</div>
           <div style={{ fontFamily: FONT, fontWeight: 900, fontStyle: 'italic', fontSize: 44, color: '#fff' }}>{d.title}</div></div></div> : null}
-      {res > 0 ? <div style={{ position: 'absolute', bottom: 120, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: res }}>
+      {res > 0 ? <div style={{ position: 'absolute', ...(d.auto ? { top: 70 } : { bottom: 120 }), left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: res }}>
         <div style={{ transform: `scale(${1.6 - 0.6 * Easing.out(Easing.back(2))(ramp(t, d.result!.a, 0.3))}) rotate(-2deg)`, background: 'rgba(5,8,12,0.92)', border: `4px solid ${d.result!.color ?? GOLD}`, color: '#fff', fontFamily: FONT, fontWeight: 900, fontSize: 52, padding: '6px 34px', borderRadius: 8, boxShadow: '0 12px 30px rgba(0,0,0,0.6)' }}>{d.result!.text}</div></div> : null}
       {d.date ? <div style={{ position: 'absolute', right: 40, bottom: 46, background: '#05080c', color: GOLD, fontFamily: FONT, fontWeight: 800, fontSize: 40, padding: '6px 28px', borderRadius: 40, border: '2px solid rgba(242,177,52,0.55)' }}>{d.date}</div> : null}
       {d.source ? <div style={{ position: 'absolute', left: 36, bottom: 20, fontFamily: FONT, fontWeight: 600, fontSize: 15, color: 'rgba(255,255,255,0.8)', textShadow: '0 1px 3px #000' }}>{d.source}</div> : null}
